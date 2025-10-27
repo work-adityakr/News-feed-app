@@ -4,9 +4,6 @@ import ThemeToggle from './components/ThemeToggle';
 
 const api = import.meta.env.VITE_API_KEY;
 
-
-
-
 const PAGE_SIZE = 20;
 
 const App = () => {
@@ -36,7 +33,8 @@ const App = () => {
     setLoading(true);
     setError(null);
 
-    const API_URL = `https://newsapi.org/v2/everything?q=${query}&sortBy=publishedAt&pageSize=${PAGE_SIZE}&page=${page}&apiKey=${api}`;
+    // const API_URL = `https://newsapi.org/v2/everything?q=${query}&sortBy=publishedAt&pageSize=${PAGE_SIZE}&page=${page}&apiKey=${api}`;
+       const API_URL = `https://content.guardianapis.com/search?q=${query}&page=${page}&page-size=${PAGE_SIZE}&show-fields=thumbnail,bodyText&api-key=${api}`;
 
     fetch(API_URL)
       .then(response => {
@@ -46,13 +44,23 @@ const App = () => {
         return response.json();
       })
       .then(data => {
-        const newArticles = data.articles.filter(
-          article => article.title && article.description
-        );
+        // const newArticles = data.articles.filter(
+        //   article => article.title && article.description
+        // );
+
+        const newArticles = data.response.results; 
+        const totalPages = data.response.pages;
+
+
         setArticles(prevArticles => {
           return page === 1 ? newArticles : [...prevArticles, ...newArticles];
         });
-        if (newArticles.length === 0 || (articles.length + newArticles.length >= data.totalResults)) {
+
+        // if (newArticles.length === 0 || (articles.length + newArticles.length >= data.totalResults)) {
+        //   setHasMore(false);
+        // }
+
+        if (page >= totalPages) {
           setHasMore(false);
         }
       })
@@ -177,6 +185,7 @@ const App = () => {
             </p>
           )}
         </main>
+
       </div>
     </div>
   );
