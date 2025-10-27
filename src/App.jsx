@@ -33,7 +33,6 @@ const App = () => {
     setLoading(true);
     setError(null);
 
-    // const API_URL = `https://newsapi.org/v2/everything?q=${query}&sortBy=publishedAt&pageSize=${PAGE_SIZE}&page=${page}&apiKey=${api}`;
        const API_URL = `https://content.guardianapis.com/search?q=${query}&page=${page}&page-size=${PAGE_SIZE}&show-fields=thumbnail,bodyText&api-key=${api}`;
 
     fetch(API_URL)
@@ -44,9 +43,7 @@ const App = () => {
         return response.json();
       })
       .then(data => {
-        // const newArticles = data.articles.filter(
-        //   article => article.title && article.description
-        // );
+  
 
         const newArticles = data.response.results; 
         const totalPages = data.response.pages;
@@ -55,10 +52,6 @@ const App = () => {
         setArticles(prevArticles => {
           return page === 1 ? newArticles : [...prevArticles, ...newArticles];
         });
-
-        // if (newArticles.length === 0 || (articles.length + newArticles.length >= data.totalResults)) {
-        //   setHasMore(false);
-        // }
 
         if (page >= totalPages) {
           setHasMore(false);
